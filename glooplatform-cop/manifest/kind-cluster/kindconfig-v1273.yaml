@@ -1,0 +1,72 @@
+# Kind resource type
+kind: Cluster
+
+# Kind configuration API version
+apiVersion: kind.x-k8s.io/v1alpha4
+
+# Cluster name
+name: kindcluster-box
+
+# Cluster nodes definition
+nodes:
+
+# -------------------------------
+# Control Plane Node
+# -------------------------------
+
+# Create one Control Plane node
+- role: control-plane
+
+  # Kubernetes node image (v1.27.20)
+  image: kindest/node:v1.27.16
+
+# -------------------------------
+# Worker Node 1
+# -------------------------------
+
+# Create first Worker node
+- role: worker
+
+  # Kubernetes node image
+  image: kindest/node:v1.27.16
+
+# -------------------------------
+# Worker Node 2
+# -------------------------------
+
+# Create second Worker node
+- role: worker
+
+  # Kubernetes node image
+  image: kindest/node:v1.27.16
+
+# -------------------------------
+# Worker Node 3
+# -------------------------------
+
+# Create third Worker node
+- role: worker
+
+  # Kubernetes node image
+  image: kindest/node:v1.27.16
+
+# -------------------------------
+# Networking Configuration
+# -------------------------------
+networking:
+
+  # Optional: Bind Kubernetes API Server to this IP
+  # Default: Auto assigned
+  # apiServerAddress: 192.168.56.3
+
+  # Optional: Kubernetes API Server port
+  # Default: 6443
+  # apiServerPort: 6443
+
+  # Pod network CIDR
+  # Every Pod gets an IP from this range
+  podSubnet: 10.239.0.0/16
+
+  # Service network CIDR
+  # Every ClusterIP Service gets an IP from this range
+  serviceSubnet: 10.120.0.0/16

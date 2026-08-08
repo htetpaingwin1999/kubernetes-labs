@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: multi-currency
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: http-echo-multi-currency-pod
+  namespace: multi-currency
+  labels:
+    app: http-echo-multi-currency-app
+spec:
+  containers:
+    - name: sg-currency-container
+      image: hashicorp/http-echo:1.0.0
+      args:
+      - "-text= Respsone from Sg-currency container"
+      - "-listen=:5679"
+    - name: jp-currency-container
+      image: hashicorp/http-echo:1.0.0
+      args:
+      - "-text= Respsone from Jp-currency container"
+      - "-listen=:5678"

@@ -1,0 +1,13 @@
+# Do not upload Vagrant VM files
+kindcluster-box/
+
+# Nested external repository
+glooplatform-cop/microservices-demo/
+
+# Vagrant
+.vagrant/
+**/.vagrant/
+
+# macOS
+.DS_Store
+**/.DS_Store

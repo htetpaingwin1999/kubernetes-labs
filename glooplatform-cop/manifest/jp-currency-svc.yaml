@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: jp-currency-svc
+  namespace: currency
+  labels: 
+    app: jp-currency-svc
+spec:
+  type: ClusterIP
+  selector:
+    app : http-echo-jp-currency-app
+  ports:
+  - name: jp-currency-app
+    protocol: TCP
+    port: 9999
+    targetPort: 1234
+  

@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: currency
+
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: http-echo-jp-currency-pod
+  namespace: currency
+  labels:
+    app: http-echo-jp-currency-app
+
+spec:
+  containers:
+    - name: jp-currency-container
+      image: hashicorp/http-echo:1.0.0
+      args:
+        - "-text=response from jp-currency-container"
+        - "-listen=:5678"

@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: productpage
+  labels:
+    app: productpage
+    version: v1
+sepc:
+  containers:
+    - name: productpage
+      image: nginx:alpine
+      ports:
+        - containerPort: 80

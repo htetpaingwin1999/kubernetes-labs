@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: sg-currency-svc
+  namespace: currency
+  labels: 
+    app: sg-currency-svc
+spec:
+  type: ClusterIP
+  selector:
+    app : http-echo-sg-currency-app
+  ports:
+  - name: sg-currency-app
+    protocol: TCP
+    port: 9999
+    targetPort: 5678
+  
