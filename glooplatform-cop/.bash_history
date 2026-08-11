@@ -1,116 +1,3 @@
-clear
-kubectl api-resources
-kubectl explain deployment
-clear
-kubectl api-resources
-clear
-kubectl get ns
-kubectl create ns this-is-125-ns
-kubectl create ns hello --context 123
-kubectl delete namespace hello
-kubectl config use-context 123
-kubectl delete ns hello
-clear
-kubectl config use-context 125
-clear
-kubectl create ns hello --context 124
-kubectl get ns
-kubectl create ns world --context 123
-kubectl get ns --context 124
-kubectl get ns --context 123
-kubectl config get-contexts
-kubectl config -h
-kubectl config use-context 123
-kubectl config use-context 125
-kubectl client --version
-kubectl version --client
-kubectl version
-kubectl version --short
-cd $HOME
-clear
-ls 
-clear
-istioctl install --set profile=demo -y
-watch kubectl get pods -A --context 125
-kubectl get all -n istio-system --context 125
-clear
-kubectl get all -n istio-system --context 125
-clear
-watch kubectl get all -n istio-system
-kubectl describe pods details-v1-698b5d8c98-9ssh6 -n bookinfo-app
-kubectl describe rs replicaset.apps/details-v1-698b5d8c98 -n bookinfo-app
-clear
-kubectl describe rs details-v1-698b5d8c98 -n bookinfo-app
-clear
-kubectl describe pod productpage-v1-75875cf969-cnqxg -n bookinfo-app
-clear
-kubectl edit deployment details-v1 -n bookinfo
-clear
-kubectl edit deployment details-v1 -n bookinfo-app
-clear
-kubectl edit rs productpage-v1-75875cf969 -n bookinfo-app
-kubectl edit rs productpage-v1-75875cf969 -n bookinfo-app
-clear
-kubectl get pods details-v1-698b5d8c98-9ssh6 -n bookinfo-app -o yaml
-clear
-kubectl get svc details -n bookinfo-app -o yaml
-exit
-clear
-kubectl confgi get contexts
-clear
-kubectl config get-contexts
-clear
-kubectl config get-contexts
-kubectl config get-contexts
-kubectl config delete-context 124
-kubectl config delete-context 124
-kubectl config get-contexts
-clear
-kubectl config get-contexts
-kubectl config use-context 123
-kubectl config use-context 123
-kubectl config get-contexts
-clear
-kubectl config get-contexts
-kubectl config get-contexts
-clear
-kubectl config get-contexts
-watch kubectl config get-contexts
-clear
-kubectl config get-contexts
-clear
-watch kubectl get pods -A
-kubectl get all -n istio-system
-watch kubectl get pods -A --context 124
-kubectl get all -n istio-system ---context 124
-clear
-kubectl get all -n istio-system --context 124
-clear
-watch kubectl get all -n bookinfo-app
-watch kubectl get all -n bookinfo-app
-clear
-kubectl get pod details-v1-698b5d8c98-9ssh6 -n bookinfo-app
-kubectl get pod details-v1-698b5d8c98-9ssh6 -n bookinfo-app -o yaml
-clear
-kubectl get all -n istio-system
-kubectl get rs istiod-5489dc5cb7 -n bookapp-info -o yaml
-kubectl get rs istiod-5489dc5cb7 -n bookinfo-app -o yaml
-kubectl get all -n bookinfo-app
-kubectl get rs details-v1-698b5d8c98 -n bookinfo-app -o yaml
-kubectl get all -n bookinfo-app
-clear
-kubectl get all -n bookinfo-app
-kubectl get rs reviews-v2-8454bb78d8 -n bookinfo-app -o yaml
-clear
-kubectl get all -n bookinfo-app
-kubectl get deployment reviews-v3 -n bookinfo-app -o yaml
-kubectl get all -n bookinfo-app
-kubectl describe deployment reviews-v3 -n bookinfo-app
-clear
-kubectl describe deployment details-v1 -o yaml
-kubectl describe deployment details-v1 -n bookinfo-app -o yaml
-kubectl describe deployment details-v1 -n bookinfo-app 
-clear
 kubectl describe deployment details-v1 -n bookinfo-app 
 clear
 kubectl get deployment details-v1 -n bookinfo-app -o yaml
@@ -498,3 +385,116 @@ CLEAR
 CLEAR
 clear
 watch helm list -A
+ls -la
+cd helm-cop/
+clear
+mkdir 1-svc_and_ep
+cd 1-svc_and_ep/
+clear
+touch currencyJPY-pod.yaml currencySGD-pod.yaml currencyUSD-pod.yaml
+ls -la
+helm create currency-app
+cd currency-app/
+cd templates/
+rm deployment.yaml hpa.yaml service.yaml serviceaccouont.yaml ingress.yaml httproute.yaml
+rm deployment.yaml hpa.yaml service.yaml serviceaccoount.yaml ingress.yaml httproute.yaml
+rm deployment.yaml hpa.yaml service.yaml serviceaccoount.yaml ingress.yaml
+ls -la
+clear
+rm serviceaccount.yaml 
+ls -la 
+cd ..
+cd ..
+touch values-jpy.yaml
+touch values-usd.yaml
+touch values-sgd.yaml
+kubectl get ns
+tmux
+clear
+cd helm-cop/
+cd 1-svc_and_ep/
+clear
+watch helm list -A
+ls -la
+cd helm-cop/
+ls -la
+cd 1-svc_and_ep/
+clear
+helm uninstall hello-v1 -n helloword
+helm uninstall hello-v1 -n helloworld
+helm uninstall hello-v1 -n default
+clear
+helm install currrency-usd-microservice ./currency-app/ -f values-usd.yaml --dry-run
+helm install currrency-usd-microservice ./currency-app/ -f values-usd.yaml --dry-run
+helm install currrency-usd-microservice ./currency-app/ -f values-usd.yaml --dry-run
+clear
+helm install currrency-usd-microservice ./currency-app/ -f values-usd.yaml --dry-run
+clear
+helm install currrency-usd-microservice ./currency-app/ -f values-usd.yaml --dry-ru
+clear
+helm install currrency-usd-microservice ./currency-app/ -f values-usd.yaml --dry-run
+clear
+cd helm-cop/
+cd 1-svc_and_ep/
+ls -la
+clear
+watch kubectl get pod
+clear
+helm list - A
+cd helm-cop/
+ls -la
+cd 1-svc_and_ep/
+clear
+helm list -A
+watch helm list -A
+clear
+watch kubectl pod
+watch kubectl pod
+watch kubectl get pod
+clear
+cd helm-cop/
+cd 1-svc_and_ep/
+clear
+helm install currency-usd-microservice ./currency-app/ -f values-usd.yaml
+helm install currency-jpy-microservice ./currency-app/ -f values-jpy.yaml
+helm install currency-sgd-microservice ./currency-app/ -f values-sgd.yaml
+helm get manifest currency-usd-microservice
+helm get values currency-usd-microservice
+kubectl get secret
+clear
+kubectl get secret
+helm uninstall currency-usd-microservice
+kubectl get secret
+clear
+kubectl api resources
+kubectl api-resources
+clear
+kubectl api-resources
+clear
+kubectl get secrets
+kubectl get secrets sh.helm.release.v1.currency-jpy-microservice.v1 -o yaml
+jq --version
+kubectl get secrets sh.helm.release.v1.currency-jpy-microservice.v1 -o yaml
+clear
+kubectl get secrets sh.helm.release.v1.currency-jpy-microservice.v1 -o yaml
+clear
+kubectl get secrets sh.helm.release.v1.currency-jpy-microservice.v1 -o json | jq .data.release
+kubectl get secrets sh.helm.release.v1.currency-jpy-microservice.v1 -o json | jq .data.release | tr -d '"'
+kubectl get secrets sh.helm.release.v1.currency-jpy-microservice.v1 -o json | jq .data.release | tr -d '"' | base64 -d
+clear
+kubectl get secrets sh.helm.release.v1.currency-jpy-microservice.v1 -o json | jq .data.release | tr -d '"'
+kubectl get secrets sh.helm.release.v1.currency-jpy-microservice.v1 -o json | jq .data.release | tr -d '"' | base64 -d
+kubectl get secrets sh.helm.release.v1.currency-jpy-microservice.v1 -o json | jq .data.release | tr -d '"' | base64 -d | base64 -d
+kubectl get secrets sh.helm.release.v1.currency-jpy-microservice.v1 -o json | jq .data.release | tr -d '"' | base64 -d | base64 -d | gzip -d
+kubectl get secrets sh.helm.release.v1.currency-jpy-microservice.v1 -o json | jq .data.release | tr -d '"' | base64 -d | base64 -d | gzip -d | jq
+clear
+cd helm-cop/
+ls -la
+cd 1-svc_and_ep/
+ls -la
+clear
+kubectl get secret
+kubectl get secrets h.helm.release.v1.currency-sgd-microservice.v1 -o jsonpath='{.data.release}'
+clear
+kubectl get secrets sh.helm.release.v1.currency-sgd-microservice.v1 -o jsonpath='{.data.release}'
+exit
